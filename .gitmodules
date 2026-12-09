@@ -1,0 +1,12 @@
+[submodule "research_lorawan_network"]
+	path = research_lorawan_network
+	url = https://github.com/tozastation/research_lorawan_network.git
+[submodule "simulate-lorawan"]
+	path = simulate-lorawan
+	url = https://github.com/tozastation/simulate-lorawan.git
+[submodule "ns3-tarako-module"]
+	path = ns3-tarako-module
+	url = https://github.com/tozastation/ns3-tarako-module.git
+[submodule "ns3-tarako-scratch"]
+	path = ns3-tarako-scratch
+	url = https://github.com/tozastation/ns3-tarako-scratch.git
