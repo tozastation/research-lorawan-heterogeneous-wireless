@@ -76,6 +76,28 @@ graph LR
 
 ---
 
+## 2026年 追検証：macOS 再現環境・コード査読・可視化
+
+当時の Vagrant（Ubuntu 18.04）環境を **macOS（Apple Silicon）ネイティブ**で再構築し、単体テスト追加・関数化によるコード査読および時系列イベントログによるトポロジ・衝突可視化を行いました。
+
+### クイックリンク（査読・テスト・再現・可視化）
+
+| 資料・ツール | リンク | 内容 |
+|---|---|---|
+| **査読・改善差分レポート** | [`simulate-lorawan/docs/code_review_and_refactoring.md`](https://github.com/tozastation/simulate-lorawan/blob/master/docs/code_review_and_refactoring.md) | 査読で見つかった 11 件の課題（Before/After 差分）、単体テスト一覧、3 方式追検証結果 |
+| **単体テスト（8 ケース）** | [`ns3-tarako-module/test/tarako-test-suite.cc`](https://github.com/tozastation/ns3-tarako-module/blob/master/test/tarako-test-suite.cc) | CSV パース、ペイロード直列化、電力計算、GL 集約・交代ロジックのユニットテスト |
+| **CLI 対応シナリオ** | [`ns3-tarako-scratch/heterogeneous_wireless/heterogeneous_wireless.cc`](https://github.com/tozastation/ns3-tarako-scratch/blob/master/heterogeneous_wireless/heterogeneous_wireless.cc) | `--grouping` / `--equalization` / `--hours` 等を CLI 引数で切替可能＋イベントログ出力 |
+| **macOS セットアップ** | [`simulate-lorawan/scripts/setup_mac.sh`](https://github.com/tozastation/simulate-lorawan/blob/master/scripts/setup_mac.sh) | ns-3.30.1 + `lorawan v0.3.0` + `tarako` + `uv` Jupyter 環境の一括構築 |
+| **可視化スクリプト** | [`simulate-lorawan/scripts/animate_topology.py`](https://github.com/tozastation/simulate-lorawan/blob/master/scripts/animate_topology.py) | イベントログからインタラクティブ HTML および README 用 GIF を生成 |
+
+### トポロジ・GL 交代・BLE 衝突の可視化（4時間・平準化あり）
+
+修正後の追検証でも、**単純グループ化で約 68% の消費電力削減**・**平準化による標準偏差の半減（`0.0888 → 0.0390`）**という省電力・平準化効果は維持されました。一方で、イベントログの可視化により、全 GM の同時起動（`t = 60s`）と GL 交代ダウンリンク連射に伴う BLE 衝突（赤 `×`・損失率 59.0%）で稼働 GL 数が減少する様子が明確に確認できます。
+
+![トポロジ・GL交代・BLE衝突のアニメーション](assets/topology_collision.gif)
+
+---
+
 ## 発表論文 PDF（`papers/`）
 
 - **情報処理学会 第82回全国大会（2020年3月）**
@@ -108,9 +130,9 @@ flowchart LR
 | ディレクトリ | 時期 | 役割・中身 |
 |---|---|---|
 | [`research_lorawan_network`](./research_lorawan_network) | 2019/11 〜 2020/02 | **学部卒論・全国大会**：Arduino 実機計測、PlantUML プロトコル図、卒論本文・発表スライド |
-| [`simulate-lorawan`](./simulate-lorawan) | 2020/04 〜 2020/05 | **DICOMO 2020 環境・分析・論文**：Vagrant + ns-3 環境構築、東浦町データ分析（Jupyter）、論文 TeX/図表 |
-| [`ns3-tarako-module`](./ns3-tarako-module) | 2020/04 〜 2020/05 | **ns-3 自作モジュール本体（C++）**：`src/tarako/` に置くグループ化・GL交代・トレーサ実装 |
-| [`ns3-tarako-scratch`](./ns3-tarako-scratch) | 2020/04 〜 2020/05 | **ns-3 実行シナリオ＆ログ**：`scratch/` に置く従来方式／提案方式の実験スクリプトと出力 CSV |
+| [`simulate-lorawan`](./simulate-lorawan) | 2020/04 〜 2026 | **DICOMO 2020 環境・分析・論文・査読**：macOS / Vagrant 実行環境、Jupyter 分析、トポロジ可視化、査読レポート |
+| [`ns3-tarako-module`](./ns3-tarako-module) | 2020/04 〜 2026 | **ns-3 自作モジュール本体（C++）**：`src/tarako/` に置くグループ化・GL交代・トレーサ実装・単体テスト |
+| [`ns3-tarako-scratch`](./ns3-tarako-scratch) | 2020/04 〜 2026 | **ns-3 実行シナリオ＆ログ**：`scratch/` に置く従来方式／提案方式の CLI 対応実験スクリプトと出力 CSV |
 
 ---
 
